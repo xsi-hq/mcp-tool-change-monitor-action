@@ -75,6 +75,10 @@ Importable n8n workflow: [n8n/mcp-tool-change-monitor-n8n.json](n8n/mcp-tool-cha
 
 Importable Make blueprint: [make/mcp-tool-change-monitor-make.json](make/mcp-tool-change-monitor-make.json). In the Make Scenario Builder, open the three dots menu, choose Import blueprint, and select this file. It uses the Make HTTP module to call the public paid Apify Actor [xsi/mcp-tool-change-monitor](https://apify.com/xsi/mcp-tool-change-monitor) at `https://api.apify.com/v2/acts/xsi~mcp-tool-change-monitor/run-sync-get-dataset-items` with `maxTotalChargeUsd=1`. Replace `YOUR_APIFY_TOKEN` in the Authorization header with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
 
+## Activepieces flow
+
+Importable Activepieces flow: [activepieces/mcp-tool-change-monitor-activepieces.json](activepieces/mcp-tool-change-monitor-activepieces.json). In Activepieces, open Automations, choose Import Flow, and select this file. It uses the Activepieces HTTP piece to POST to the public paid Apify Actor [xsi/mcp-tool-change-monitor](https://apify.com/xsi/mcp-tool-change-monitor) at `https://api.apify.com/v2/acts/xsi~mcp-tool-change-monitor/run-sync-get-dataset-items` with `maxTotalChargeUsd=1`. Replace `YOUR_APIFY_TOKEN` in the Authorization header with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
+
 ## License
 
 MIT
