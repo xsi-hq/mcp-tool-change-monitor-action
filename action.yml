@@ -1,0 +1,76 @@
+name: MCP Tool Change Monitor (Apify)
+description: Watch MCP servers and Agent Skills for changes with the xsi/mcp-tool-change-monitor Apify Actor.
+author: xsi
+branding:
+  icon: box
+  color: blue
+inputs:
+  apify-token:
+    description: Apify API token of the account that runs and pays for the Actor (pay per event on Apify).
+    required: true
+  mode:
+    description: tools or skills. Empty lets the Actor choose.
+    required: false
+    default: ''
+  mcp-urls:
+    description: Public HTTPS MCP endpoints, one per line.
+    required: false
+    default: ''
+  skill-urls:
+    description: Public SKILL.md or GitHub skill URLs, one per line.
+    required: false
+    default: ''
+  server-names:
+    description: Optional registry names, one per line.
+    required: false
+    default: ''
+  only-changes:
+    description: If true, return only changed servers or skills. Schema default is false.
+    required: false
+    default: ''
+  min-severity:
+    description: Minimum severity to report: low, medium or high. Schema default is low.
+    required: false
+    default: ''
+  output-dir:
+    description: Directory where results.json is written.
+    required: false
+    default: 'mcp-tool-change'
+  max-charge-usd:
+    description: Maximum amount in USD the Actor run may charge to the Apify account, at least 0.01. Sent as maxTotalChargeUsd.
+    required: false
+    default: '1'
+  timeout-seconds:
+    description: Maximum time to wait for the Actor run, from 30 to 3600 seconds.
+    required: false
+    default: '600'
+outputs:
+  row-count:
+    description: Number of dataset rows written to results.json.
+    value: ${{ steps.extract.outputs.row-count }}
+  error-count:
+    description: Number of dataset rows that carry an error.
+    value: ${{ steps.extract.outputs.error-count }}
+  results-json:
+    description: Path of results.json.
+    value: ${{ steps.extract.outputs.results-json }}
+  output-dir:
+    description: Directory containing the result files.
+    value: ${{ steps.extract.outputs.output-dir }}
+runs:
+  using: composite
+  steps:
+    - id: extract
+      shell: bash
+      env:
+        APIFY_TOKEN: ${{ inputs.apify-token }}
+        INPUT_MODE: ${{ inputs.mode }}
+        INPUT_MCP_URLS: ${{ inputs.mcp-urls }}
+        INPUT_SKILL_URLS: ${{ inputs.skill-urls }}
+        INPUT_SERVER_NAMES: ${{ inputs.server-names }}
+        INPUT_ONLY_CHANGES: ${{ inputs.only-changes }}
+        INPUT_MIN_SEVERITY: ${{ inputs.min-severity }}
+        INPUT_OUTPUT_DIR: ${{ inputs.output-dir }}
+        INPUT_MAX_CHARGE_USD: ${{ inputs.max-charge-usd }}
+        INPUT_TIMEOUT_SECONDS: ${{ inputs.timeout-seconds }}
+      run: node "${{ github.action_path }}/scripts/extract.mjs"

@@ -1,0 +1,19 @@
+name: Run MCP Tool Change Monitor
+on:
+  workflow_dispatch:
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: result
+        uses: xsi-hq/mcp-tool-change-monitor-action@v1
+        with:
+          apify-token: ${{ secrets.APIFY_TOKEN }}
+          mcp-urls: |
+            https://compare.ac/api/mcp
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-tool-change
+          path: mcp-tool-change
