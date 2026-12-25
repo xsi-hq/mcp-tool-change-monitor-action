@@ -71,6 +71,10 @@ Pricing is set by the Actor on Apify and can change: see the [pricing page](http
 
 Importable n8n workflow: [n8n/mcp-tool-change-monitor-n8n.json](n8n/mcp-tool-change-monitor-n8n.json). It calls the public paid Apify Actor [xsi/mcp-tool-change-monitor](https://apify.com/xsi/mcp-tool-change-monitor) at `https://api.apify.com/v2/acts/xsi~mcp-tool-change-monitor/run-sync-get-dataset-items` with a `maxTotalChargeUsd` cap. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. This file is not an n8n library listing.
 
+## Make blueprint
+
+Importable Make blueprint: [make/mcp-tool-change-monitor-make.json](make/mcp-tool-change-monitor-make.json). In the Make Scenario Builder, open the three dots menu, choose Import blueprint, and select this file. It uses the Make HTTP module to call the public paid Apify Actor [xsi/mcp-tool-change-monitor](https://apify.com/xsi/mcp-tool-change-monitor) at `https://api.apify.com/v2/acts/xsi~mcp-tool-change-monitor/run-sync-get-dataset-items` with `maxTotalChargeUsd=1`. Replace `YOUR_APIFY_TOKEN` in the Authorization header with your own Apify API token. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required.
+
 ## License
 
 MIT
