@@ -67,6 +67,10 @@ Pricing is set by the Actor on Apify and can change: see the [pricing page](http
 - Apify MCP tool for AI agents: https://mcp.apify.com?tools=xsi/mcp-tool-change-monitor
 - XSI-Ai: https://xsi-ai.com
 
+## n8n workflow
+
+Importable n8n workflow: [n8n/mcp-tool-change-monitor-n8n.json](n8n/mcp-tool-change-monitor-n8n.json). It calls the public paid Apify Actor [xsi/mcp-tool-change-monitor](https://apify.com/xsi/mcp-tool-change-monitor) at `https://api.apify.com/v2/acts/xsi~mcp-tool-change-monitor/run-sync-get-dataset-items` with a `maxTotalChargeUsd` cap. The buyer uses their own Apify token and pays on Apify. No Base USDC wallet is required. This file is not an n8n library listing.
+
 ## License
 
 MIT
